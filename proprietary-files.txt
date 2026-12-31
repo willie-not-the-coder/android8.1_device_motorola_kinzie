@@ -317,6 +317,10 @@ vendor/lib64/mediadrm/libdrmclearkeyplugin.so
 vendor/lib/hw/keystore.msm8994.so
 vendor/lib64/hw/keystore.msm8994.so
 
+# Gatekeeper
+vendor/lib/hw/gatekeeper.msm8994.so
+vendor/lib64/hw/gatekeeper.msm8994.so
+
 # Display tuning
 vendor/lib/libmm-als.so
 vendor/lib64/libmm-als.so
@@ -508,6 +512,7 @@ vendor/lib/libcneqmiutils.so
 vendor/lib64/libcneqmiutils.so
 vendor/lib/libcne.so
 vendor/lib64/libcne.so
+vendor/lib64/libprotobuf-cpp-lpro.so
 vendor/lib/libvendorconn.so
 vendor/lib64/libvendorconn.so
 vendor/lib/libwqe.so
@@ -581,6 +586,7 @@ vendor/lib/libril-qcril-hook-oem.so
 vendor/lib64/libril-qcril-hook-oem.so
 vendor/lib/libsettings.so
 vendor/lib64/libsettings.so
+vendor/lib64/libprotobuf-cpp-full.so
 vendor/lib/libxml.so
 vendor/lib64/libxml.so
 vendor/lib64/libqcmaputils.so

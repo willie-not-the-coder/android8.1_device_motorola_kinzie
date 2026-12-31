@@ -58,5 +58,32 @@ fi
 setup_vendor "$DEVICE" "$VENDOR" "$LINEAGE_ROOT" false "$CLEAN_VENDOR"
 
 extract "$MY_DIR"/proprietary-files.txt "$SRC" "$SECTION"
+# Run post-extraction transforms only for their own section.
+SECTION_UPPER=$(printf '%s' "${SECTION:-}" | tr '[:lower:]' '[:upper:]')
+
+case "$SECTION_UPPER" in
+    ""|CNE)
+        # KINZIE_CNE_PROTOBUF_TRANSFORM
+        # Reproduce the Golden Qualcomm CNE protobuf dependency rename.
+        CNE_PROPRIETARY="$LINEAGE_ROOT/$OUTDIR/proprietary"
+        if ! python3 "$MY_DIR/scripts/patch_cne_protobuf_deps.py" "$CNE_PROPRIETARY"; then
+            echo "ERROR: Kinzie CNE protobuf transformation failed." >&2
+            exit 1
+        fi
+        ;;
+esac
+
+case "$SECTION_UPPER" in
+    ""|GATEKEEPER)
+        # Apply the exact Golden-verified 64-bit Gatekeeper transformation.
+        GATEKEEPER64="$LINEAGE_ROOT/$OUTDIR/proprietary/vendor/lib64/hw/gatekeeper.msm8994.so"
+
+        if ! python3 "$MY_DIR/scripts/patch_gatekeeper_backend.py" "$GATEKEEPER64"; then
+            echo "ERROR: Gatekeeper exact-output verification failed." >&2
+            exit 1
+        fi
+        ;;
+esac
+
 
 "$MY_DIR"/setup-makefiles.sh

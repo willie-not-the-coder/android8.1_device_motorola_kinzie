@@ -169,7 +169,7 @@ TARGET_LD_SHIM_LIBS := \
 
 # TWRP Support - Optional
 ifeq ($(WITH_TWRP),true)
--include device/motorola/kizie/twrp.mk
+-include device/motorola/kinzie/twrp.mk
 endif
 
 # Vendor Init
